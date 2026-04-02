@@ -4,9 +4,9 @@ public class FiapBankAtm {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        // ---cadastro  ---
+        // --- cadastro e autenticacao ---
 
-        // Cadastro de Nome
+        // cadastro e nome
         System.out.println("Bem-vindo ao FIAP Bank!");
         System.out.print("Digite seu nome completo: ");
 
@@ -15,7 +15,7 @@ public class FiapBankAtm {
         String primeiroNome = nomeCompleto.split(" ")[0];
         System.out.println("Olá, " + primeiroNome + "! Vamos cadastrar sua senha forte.");
 
-        //  Cadastro de Senha Forte 
+        // senha forte
         String senhaCadastrada = "";
         boolean senhaValida = false;
        
@@ -26,7 +26,6 @@ public class FiapBankAtm {
             System.out.print("Cadastre sua senha: ");
             senhaCadastrada = scanner.nextLine();
 
-           
             if (senhaCadastrada.matches(regex)) {
                 senhaValida = true;
                 System.out.println("Senha cadastrada com sucesso!");
@@ -34,4 +33,59 @@ public class FiapBankAtm {
                 System.out.println("Senha fraca! Tente novamente seguindo os critérios.");
             }
         }
-        }    }
+
+        // login
+        int tentativas = 0;
+        boolean autenticado = false;
+
+        while (tentativas < 3 && !autenticado) {
+            System.out.print("\nDigite sua senha para acessar o terminal: ");
+            String senhaLogin = scanner.nextLine();
+
+            if (senhaLogin.equals(senhaCadastrada)) {
+                autenticado = true;
+                System.out.println("Login realizado com sucesso!");
+            } else {
+                tentativas++;
+                if (tentativas < 3) {
+                    System.out.println("Senha incorreta! Tentativas restantes: " + (3 - tentativas));
+                }
+            }
+        }
+
+        // bloq dps de 3 erros 
+        if (!autenticado) {
+            System.out.println("ACESSO BLOQUEADO");
+            scanner.close();
+            return;
+        }
+
+        // menu e operacoes
+        double saldo = 0.0;
+        int opcao = 0;
+
+        do {
+            System.out.println("\n--- MENU PRINCIPAL ---");
+            System.out.println("[1] Consultar Saldo");
+            System.out.println("[2] Fazer Depósito");
+            System.out.println("[3] Fazer Saque");
+            System.out.println("[4] Sair");
+            System.out.print("Escolha uma opção: ");
+
+            // contra falha nma digitaccao 
+            if (scanner.hasNextInt()) {
+                opcao = scanner.nextInt();
+            } else {
+                scanner.next(); //limpa opcao que nao esta no menu
+                opcao = 0;
+            }
+
+            switch (opcao) {
+              
+            }
+
+        } while (opcao != 4);
+
+        scanner.close();
+    }
+}
