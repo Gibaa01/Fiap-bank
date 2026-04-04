@@ -81,10 +81,56 @@ public class FiapBankAtm {
             }
 
             switch (opcao) {
-              
+
+                case 1:
+                    //saldo com duas casas
+                    System.out.printf("Seu saldo atual é: R$ %.2f\n", saldo);
+                    break;
+
+                case 2:
+                    System.out.print("Valor do depósito: ");
+                    if (scanner.hasNextDouble()) {
+                        double valorDeposito = scanner.nextDouble();
+                        // regras do deposito
+                        if (valorDeposito > 0) {
+                            saldo += valorDeposito;
+                            System.out.println("Depósito realizado com sucesso!");
+                        } else {
+                            System.out.println("Erro: O valor do depósito deve ser positivo.");
+                        }
+                    } else {
+                        System.out.println("Erro: Digite um valor numérico válido.");
+                        scanner.next();
+                    }
+                    break;
+
+                case 3:
+                    System.out.print("Valor do saque: ");
+                    if (scanner.hasNextDouble()) {
+                        double valorSaque = scanner.nextDouble();
+                        // regra de saque 
+                        if (valorSaque > 0 && valorSaque <= saldo) {
+                            saldo -= valorSaque;
+                            System.out.println("Saque realizado com sucesso!");
+                        } else {
+                            System.out.println("Saque negado: Saldo insuficiente ou valor inválido.");
+                        }
+                    } else {
+                        System.out.println("Erro: Digite um valor numérico válido.");
+                        scanner.next();
+                    }
+                    break;
+
+                case 4:
+                    // termina o programa
+                    System.out.println("O FIAP Bank agradece sua preferência!");
+                    break;
+
+                default:
+                    System.out.println("Opção inválida. Tente novamente.");
             }
 
-        } while (opcao != 4);
+        } while (opcao != 4); // loop do menu 
 
         scanner.close();
     }
